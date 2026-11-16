@@ -1,5 +1,5 @@
 ---
-title: Crysbe
+title: Crysbe Cube
 layout: default
 modal-id: 5
 date: 2024-11-26
@@ -14,7 +14,7 @@ description: >-
   마케팅 전용 플랜과 재고, 입출고 관리 서비스도 제공합니다.
 details_url: https://spacekay.notion.site/Crysbe-2cff9a8de36f80d3a216e5966b03b29f
 en:
-  title: "Crysbe"
+  title: "Crysbe Cube"
   alt: "Crysbe business performance management service"
   project-date: "2024-06 ~ 2024-12 (initial development participation)"
   client: "Consumer goods companies and marketing professionals"
