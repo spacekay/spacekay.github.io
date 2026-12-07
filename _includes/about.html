@@ -22,7 +22,24 @@
       {% assign start_month = site.backend_experience_start | date: '%m' | plus: 0 %}
       {% assign current_year = site.time | date: '%Y' | plus: 0 %}
       {% assign current_month = site.time | date: '%m' | plus: 0 %}
-      {% assign experience_months = current_year | minus: start_year | times: 12 | plus: current_month | minus: start_month | at_least: 0 %}
+      {% assign current_month_index = current_year | times: 12 | plus: current_month %}
+      {% assign covered_until = start_year | times: 12 | plus: start_month %}
+      {% assign backend_periods = site.data.timeline | where: 'backend', true | sort: 'start' %}
+      {% assign experience_months = 0 %}
+      {% for period in backend_periods %}
+        {% assign period_start_parts = period.start | split: '.' %}
+        {% assign period_start_month = period_start_parts | last | plus: 0 %}
+        {% assign period_start = period_start_parts | first | times: 12 | plus: period_start_month | at_least: covered_until %}
+        {% assign period_end = current_month_index %}
+        {% if period.end %}
+          {% assign period_end_parts = period.end | split: '.' %}
+          {% assign period_end_month = period_end_parts | last | plus: 0 %}
+          {% assign period_end = period_end_parts | first | times: 12 | plus: period_end_month | plus: 1 | at_most: current_month_index %}
+        {% endif %}
+        {% assign period_months = period_end | minus: period_start | at_least: 0 %}
+        {% assign experience_months = experience_months | plus: period_months %}
+        {% assign covered_until = covered_until | at_least: period_end %}
+      {% endfor %}
       {% assign experience_years = experience_months | divided_by: 12 %}
       {% assign remaining_months = experience_months | modulo: 12 %}
       {% assign experience_duration = t.backend_experience_duration | replace: '%{years}', experience_years | replace: '%{months}', remaining_months %}
@@ -30,6 +47,7 @@
         <span>{{ t.backend_experience }}</span>
         <strong id="backend-experience-duration"
                 data-start="{{ site.backend_experience_start }}"
+                data-periods="{{ backend_periods | jsonify | escape }}"
                 data-template="{{ t.backend_experience_duration | escape }}">{{ experience_duration }}</strong>
         <span class="career-summary-period">{{ site.backend_experience_start | date: '%Y.%m' }} – {{ t.present }}</span>
       </p>

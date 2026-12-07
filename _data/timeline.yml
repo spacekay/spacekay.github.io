@@ -20,12 +20,15 @@
   en: Worked as a data analyst on the Data Insight / Data Science team at YG Entertainment.
 - start: "2023.05"
   end: "2024.05"
+  backend: true
   ko: YG Entertainment의 IT개발팀에서 백엔드 개발자로 근무했습니다.
   en: Worked as a backend developer on the IT Development team at YG Entertainment.
 - start: "2024.06"
   end: "2026.03"
+  backend: true
   ko: Crysbe Inc.에서 백엔드 개발자로 근무했습니다.
   en: Worked as a backend developer at Crysbe Inc.
 - start: "2026.05"
+  backend: true
   ko: Smartmind AI에서 백엔드 개발자로 근무하고 있습니다.
   en: Working as a backend developer at Smartmind AI.

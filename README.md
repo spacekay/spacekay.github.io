@@ -9,12 +9,12 @@ The name, hero tagline, navigation labels, and main section headings stay in Eng
 ## Editing content
 
 - `_data/locales.yml`: Korean and English navigation, headings, introduction, metadata, and footer copy. Keep the keys in both language sections aligned.
-- `_data/timeline.yml`: Shared career dates with `ko` and `en` descriptions. Omit `end` for a current position.
+- `_data/timeline.yml`: Shared career dates with `ko` and `en` descriptions. Omit `end` for a current position. Mark backend employment with `backend: true` to include it in the experience summary.
 - `_data/skills.yml`: Shared technology names; group labels are translated in `locales.yml`.
 - `_posts/*.markdown`: Korean project fields at the top level, with matching English fields under `en`. Translate `title`, `alt`, `project-date`, `client`, `category`, and `description` for every project. Keep IDs, image filenames, dates, and URLs shared. Use `details_url` for an optional detail page; its content is maintained separately.
 - `_config.yml`: Shared site settings. Keep the Korean feed description aligned with the Korean description in `locales.yml`.
 
-The timeline summary counts calendar months from `backend_experience_start` in `_config.yml` (May 2023) and displays the duration in years and remaining months. It shows the elapsed month difference without subtracting gaps between positions. JavaScript refreshes the total when the page opens; without JavaScript, the build-time total remains visible.
+The timeline summary totals the months covered by backend employment from `backend_experience_start` in `_config.yml` (May 2023), excluding gaps and counting overlaps only once. Completed jobs include their end month; the current month is excluded, and days are ignored. For example, a March 2026 end followed by a May 2026 start leaves April uncounted. The duration is displayed in years and remaining months. JavaScript refreshes the total when the page opens using the same timeline data; without JavaScript, the build-time total remains visible.
 
 Social links use inline SVGs from Font Awesome Free 6.1.2 in `_includes/icons/` so the logos do not depend on webfont loading. Each `social.title` in `_config.yml` must match an SVG filename. Preserve the attribution comments in these SVGs and the [Font Awesome license](css/font-awesome/LICENSE.txt). SVG paths are unchanged from [upstream](https://github.com/FortAwesome/Font-Awesome/tree/6.1.2/svgs/brands); sizing, color, and accessibility attributes are applied for this site. Brand marks belong to their respective owners and are used only to link to the corresponding profiles. Follow the [GitHub](https://brand.github.com/foundations/logo) and [LinkedIn](https://brand.linkedin.com/in-logo) usage guidelines when updating them.
 
