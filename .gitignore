@@ -1,9 +1,17 @@
+# macOS metadata
 .DS_Store
 
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
+# Jekyll output and caches
+/_site/
+/.sass-cache/
+/.jekyll-cache/
+/.jekyll-metadata
 
-.bundle/
-vendor/bundle/
+# Local Bundler configuration and installed gems
+/.bundle/
+/vendor/bundle/
+
+# Local editor and agent state
+/.vscode/
+/.claude/settings.local.json
+/.codersinflow/
